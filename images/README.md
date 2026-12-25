@@ -1,3 +1,3 @@
-## 📊 HR IVR Contact Flow Diagram
+# 📊 HR IVR Contact Flow Diagram
 
-![Amazon Connect HR IVR Flow](images/hr-ivr-flow.png)
+![Amazon Connect HR IVR Flow](../jpeg.jpg)
