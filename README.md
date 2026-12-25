@@ -16,6 +16,10 @@ sample IVR designs, and practical contact center examples.
 
 ## ☎️ Project 1: HR Helpdesk IVR
 
+## 📊 HR IVR Contact Flow Diagram
+
+![Amazon Connect HR IVR Flow](jpeg.jpg)
+
 ### Business Scenario
 
 A company wants to automate its HR helpdesk
