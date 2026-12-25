@@ -1,0 +1,302 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "756a0fcc-964d-4e42-8e38-1dadae6b6e85",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "756a0fcc-964d-4e42-8e38-1dadae6b6e85": {
+        "position": {
+          "x": 176.8,
+          "y": 113.6
+        }
+      },
+      "2c4a01ef-2583-4cce-8471-0dcd3c7f2a7d": {
+        "position": {
+          "x": 406.4,
+          "y": 172.8
+        }
+      },
+      "dc44fa6d-c2f1-4604-956f-35c679afb0ce": {
+        "position": {
+          "x": 920.8,
+          "y": 542.4
+        }
+      },
+      "Basic queue": {
+        "position": {
+          "x": 1112,
+          "y": 375.2
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "Fallback Queue"
+          }
+        },
+        "queue": {
+          "text": "Fallback Queue"
+        }
+      },
+      "a63556c7-0dec-4e59-8ff8-3c1ef6bf89ea": {
+        "position": {
+          "x": 705.6,
+          "y": 156.8
+        },
+        "parameters": {
+          "HoursOfOperationId": {
+            "displayName": "Sample Business Hours"
+          }
+        },
+        "Hours": {
+          "id": "arn:aws:connect:us-west-2:000000000000:instance/00000000-0000-0000-0000-000000000000/operating-hours/00000000-0000-0000-0000-000000000001",
+          "text": "Sample Business Hours"
+        }
+      },
+      "VRM queue": {
+        "position": {
+          "x": 1116,
+          "y": 26.4
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "Primary Queue"
+          }
+        },
+        "queue": {
+          "text": "Primary Queue"
+        }
+      },
+      "661dd0b8-8a26-484a-8641-18df68f9f88d": {
+        "position": {
+          "x": 1375.2,
+          "y": 37.6
+        },
+        "parameters": {
+          "EventHooks": {
+            "DefaultAgentUI": {
+              "displayName": "Sample Agent UI"
+            }
+          }
+        }
+      },
+      "26847588-e3f1-419b-aa92-72677c682b94": {
+        "position": {
+          "x": 2317.6,
+          "y": 243.2
+        }
+      },
+      "VIP Number": {
+        "position": {
+          "x": 1658.4,
+          "y": -16.8
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "773bce7f-3d71-48a6-b52c-08bee0250c6f",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "+12025550123"
+          }
+        ]
+      },
+      "Priority change": {
+        "position": {
+          "x": 1984.8,
+          "y": -28
+        },
+        "isFriendlyName": true
+      }
+    },
+    "Annotations": [],
+    "name": "Sample Business Hours and VIP Routing Flow",
+    "description": "Sanitized educational example using fictional identifiers.",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "756a0fcc-964d-4e42-8e38-1dadae6b6e85",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "2c4a01ef-2583-4cce-8471-0dcd3c7f2a7d"
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Welcome to Sample Company. Please stay connected to learn about our services."
+      },
+      "Identifier": "2c4a01ef-2583-4cce-8471-0dcd3c7f2a7d",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "a63556c7-0dec-4e59-8ff8-3c1ef6bf89ea",
+        "Errors": [
+          {
+            "NextAction": "dc44fa6d-c2f1-4604-956f-35c679afb0ce",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "dc44fa6d-c2f1-4604-956f-35c679afb0ce",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:us-west-2:000000000000:instance/00000000-0000-0000-0000-000000000000/queue/00000000-0000-0000-0000-000000000002"
+      },
+      "Identifier": "Basic queue",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "26847588-e3f1-419b-aa92-72677c682b94",
+        "Errors": [
+          {
+            "NextAction": "dc44fa6d-c2f1-4604-956f-35c679afb0ce",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "HoursOfOperationId": "arn:aws:connect:us-west-2:000000000000:instance/00000000-0000-0000-0000-000000000000/operating-hours/00000000-0000-0000-0000-000000000001"
+      },
+      "Identifier": "a63556c7-0dec-4e59-8ff8-3c1ef6bf89ea",
+      "Type": "CheckHoursOfOperation",
+      "Transitions": {
+        "NextAction": "VRM queue",
+        "Conditions": [
+          {
+            "NextAction": "VRM queue",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "True"
+              ]
+            }
+          },
+          {
+            "NextAction": "Basic queue",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "False"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "VRM queue",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:us-west-2:000000000000:instance/00000000-0000-0000-0000-000000000000/queue/00000000-0000-0000-0000-000000000003"
+      },
+      "Identifier": "VRM queue",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "661dd0b8-8a26-484a-8641-18df68f9f88d",
+        "Errors": [
+          {
+            "NextAction": "dc44fa6d-c2f1-4604-956f-35c679afb0ce",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "DefaultAgentUI": "arn:aws:connect:us-west-2:000000000000:instance/00000000-0000-0000-0000-000000000000/contact-flow/00000000-0000-0000-0000-000000000004"
+        }
+      },
+      "Identifier": "661dd0b8-8a26-484a-8641-18df68f9f88d",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "VIP Number",
+        "Errors": [
+          {
+            "NextAction": "26847588-e3f1-419b-aa92-72677c682b94",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "26847588-e3f1-419b-aa92-72677c682b94",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "VRM queue",
+        "Errors": [
+          {
+            "NextAction": "a63556c7-0dec-4e59-8ff8-3c1ef6bf89ea",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "VRM queue",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.CustomerEndpoint.Address"
+      },
+      "Identifier": "VIP Number",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "26847588-e3f1-419b-aa92-72677c682b94",
+        "Conditions": [
+          {
+            "NextAction": "Priority change",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "+12025550123"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "26847588-e3f1-419b-aa92-72677c682b94",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueuePriority": "1"
+      },
+      "Identifier": "Priority change",
+      "Type": "UpdateContactRoutingBehavior",
+      "Transitions": {
+        "NextAction": "26847588-e3f1-419b-aa92-72677c682b94"
+      }
+    }
+  ]
+}
