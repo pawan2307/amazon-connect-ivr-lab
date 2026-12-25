@@ -58,6 +58,17 @@ they hear an automated menu.
 - Transfer to Queue
 
 ## 📚 Learning Roadmap
+## 📚 Project Documentation
+
+📖 [HR IVR Step-by-Step Setup Guide](docs/hr-ivr-setup.md)
+
+### What's Included?
+
+- ☎️ HR IVR menu configuration
+- 🔢 Customer keypad input
+- 📞 Department-based queue routing
+- ⚠️ Invalid input and timeout handling
+- 🧪 Testing scenarios
 
 - [ ] Build HR IVR contact flow
 - [ ] Configure customer input
