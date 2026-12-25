@@ -58,9 +58,15 @@ they hear an automated menu.
 - Transfer to Queue
 
 ## 📚 Learning Roadmap
+
 ## 📚 Project Documentation
 
-📖 [HR IVR Step-by-Step Setup Guide](docs/hr-ivr-setup.md)
+| Resource | Description |
+|---|---|
+| [📖 HR IVR Setup Guide](docs/hr-ivr-setup.md) | Step-by-step configuration instructions |
+| [🧪 HR IVR Testing Checklist](tests/hr-ivr-test-cases.md) | 10 test scenarios with expected results |
+| [📊 HR IVR Diagram](jpeg.jpg) | Visual representation of the call flow |
+
 
 ### What's Included?
 
